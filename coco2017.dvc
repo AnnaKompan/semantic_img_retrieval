@@ -1,0 +1,6 @@
+outs:
+- md5: df3623c05527da2419f69268dc5cf59b.dir
+  size: 27603146598
+  nfiles: 163963
+  hash: md5
+  path: coco2017
