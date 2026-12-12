@@ -1,0 +1,16 @@
+{
+    "fp32_precision@5": 0.9199999999999999,
+    "fp32_precision@10": 0.8,
+    "fp32_recall@5": 0.19515603677368384,
+    "fp32_recall@10": 0.32839050491991667,
+    "fp32_size_mb": 351.588465,
+    "fp32_latency_ms": 17.70228666670543,
+    "fp32_throughput_img_sec": 56.48987720218124,
+    "int8_precision@5": 0.8,
+    "int8_precision@10": 0.76,
+    "int8_recall@5": 0.16623446814623286,
+    "int8_recall@10": 0.31604736766501473,
+    "int8_size_mb": 89.236965,
+    "int8_latency_ms": 46.02388000009038,
+    "int8_throughput_img_sec": 21.7278508460833
+}

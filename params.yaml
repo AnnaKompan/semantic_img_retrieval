@@ -32,3 +32,8 @@ clip:
 evaluation:
   k_values: [5, 10]
   labels: [dog, cat, car, person, bicycle]
+
+quantization:
+  n_pool: 300
+  n_dev: 200
+  n_calib: 128

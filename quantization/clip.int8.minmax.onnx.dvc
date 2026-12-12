@@ -1,0 +1,5 @@
+outs:
+- md5: 697fceb466f080a88fb41d3270f2b5d7
+  size: 89236965
+  hash: md5
+  path: clip.int8.minmax.onnx

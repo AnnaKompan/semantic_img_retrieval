@@ -1,0 +1,5 @@
+outs:
+- md5: b0a2b41fc19dafd5b8042ef6f28d53a5
+  size: 351588465
+  hash: md5
+  path: clip.fp32.onnx
