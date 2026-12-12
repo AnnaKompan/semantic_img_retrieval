@@ -1,0 +1,10 @@
+{
+    "baseline_recall@5": 0.09068673094187628,
+    "crop_recall@5": 0.057164003669149,
+    "baseline_precision@5": 0.8800000000000001,
+    "crop_precision@5": 0.64,
+    "baseline_recall@10": 0.17756004683438245,
+    "crop_recall@10": 0.07798628593712058,
+    "baseline_precision@10": 0.8800000000000001,
+    "crop_precision@10": 0.48
+}

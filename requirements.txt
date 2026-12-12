@@ -1,0 +1,15 @@
+torch==2.6.0+cu124
+torchvision==0.21.0+cu124
+transformers
+
+
+Pillow
+opencv-python
+numpy==2.4.6
+pandas
+
+faiss-cpu
+matplotlib
+tqdm
+PyYAML
+dvc==3.67.1

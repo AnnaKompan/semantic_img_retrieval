@@ -1,0 +1,47 @@
+
+stages:
+  detect:
+    cmd: python src/detect.py
+    deps:
+      - src/detect.py
+      - coco2017/val2017
+    params:
+      - dataset.seed
+      - detect.labels
+      - detect.threshold
+    outs:
+      - DINO_crops
+      - crops_metadata.csv
+
+  embed_crops:
+    cmd: python src/embed_crops.py
+    deps:
+      - src/embed_crops.py
+      - DINO_crops
+      - crops_metadata.csv
+    params:
+      - clip.batch_size
+    outs:
+      - crop_embeddings.npy
+      - crop_index.faiss
+
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+      - src/evaluate.py
+      - coco2017/val2017
+      - coco2017/annotations/instances_val2017.json
+      - crops_metadata.csv
+      - crop_index.faiss
+    params:
+      - dataset.seed
+      - clip.batch_size
+    outs:
+      - baseline_embeddings.npy
+      - baseline_index.faiss
+      - baseline_images.csv
+      - evaluation_results.csv
+      - retrieval_comparison.png
+    metrics:
+      - metrics.json:
+          cache: false

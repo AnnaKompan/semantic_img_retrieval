@@ -1,0 +1,34 @@
+dataset:
+  seed: 40
+  n_images: 500
+
+detect:
+  model: IDEA-Research/grounding-dino-base
+  threshold: 0.3
+  precision: fp32
+  labels:
+    - person
+    - bicycle
+    - car
+    - bird
+    - dog
+    - cat
+    - backpack
+    - ball
+    - bus
+    - food
+    - chair
+    - table
+    - house
+    - laptop
+    - bottle
+    - cup
+
+clip:
+  model: openai/clip-vit-base-patch32
+  batch_size: 16
+  precision: fp32
+
+evaluation:
+  k_values: [5, 10]
+  labels: [dog, cat, car, person, bicycle]

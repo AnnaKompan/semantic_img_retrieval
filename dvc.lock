@@ -1,0 +1,126 @@
+schema: '2.0'
+stages:
+  detect:
+    cmd: python src/detect.py
+    deps:
+    - path: coco2017/val2017
+      hash: md5
+      md5: a0173f60761f977a5afe88aa2d75acb6.dir
+      size: 814705164
+      nfiles: 5000
+    - path: src/detect.py
+      hash: md5
+      md5: ea343df8d708f43c8868245041c95992
+      size: 2486
+    params:
+      params.yaml:
+        dataset.seed: 40
+        detect.labels:
+        - person
+        - bicycle
+        - car
+        - bird
+        - dog
+        - cat
+        - backpack
+        - ball
+        - bus
+        - food
+        - chair
+        - table
+        - house
+        - laptop
+        - bottle
+        - cup
+        detect.threshold: 0.3
+    outs:
+    - path: DINO_crops
+      hash: md5
+      md5: 59ea0bfbcebf0ac581526a1c349c7202.dir
+      size: 20200350
+      nfiles: 894
+    - path: crops_metadata.csv
+      hash: md5
+      md5: 49fe676d9dc67f55e47f1af1ad412aa7
+      size: 80598
+  embed_crops:
+    cmd: python src/embed_crops.py
+    deps:
+    - path: DINO_crops
+      hash: md5
+      md5: 59ea0bfbcebf0ac581526a1c349c7202.dir
+      size: 20200350
+      nfiles: 894
+    - path: crops_metadata.csv
+      hash: md5
+      md5: 49fe676d9dc67f55e47f1af1ad412aa7
+      size: 80598
+    - path: src/embed_crops.py
+      hash: md5
+      md5: af09284281c364187e395babeeb0dc9e
+      size: 2000
+    params:
+      params.yaml:
+        clip.batch_size: 16
+    outs:
+    - path: crop_embeddings.npy
+      hash: md5
+      md5: 51c68d416c54ea00c5fe86ba1d0e6e68
+      size: 1831040
+    - path: crop_index.faiss
+      hash: md5
+      md5: 0f5b1561bed195bf1c1d1c1b3adf7d9a
+      size: 1830957
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - path: coco2017/annotations/instances_val2017.json
+      hash: md5
+      md5: b681580a54b900b3cb44022fd1102ad5
+      size: 19987840
+    - path: coco2017/val2017
+      hash: md5
+      md5: a0173f60761f977a5afe88aa2d75acb6.dir
+      size: 814705164
+      nfiles: 5000
+    - path: crop_index.faiss
+      hash: md5
+      md5: 0f5b1561bed195bf1c1d1c1b3adf7d9a
+      size: 1830957
+    - path: crops_metadata.csv
+      hash: md5
+      md5: 49fe676d9dc67f55e47f1af1ad412aa7
+      size: 80598
+    - path: src/evaluate.py
+      hash: md5
+      md5: df39e7aa747efa5809aea36a12b0a171
+      size: 9838
+    params:
+      params.yaml:
+        clip.batch_size: 16
+        dataset.seed: 40
+    outs:
+    - path: baseline_embeddings.npy
+      hash: md5
+      md5: 6edcf89032889d2d9486f4783067d046
+      size: 1024128
+    - path: baseline_images.csv
+      hash: md5
+      md5: 53eb1ed8d051c0c3b0d8825e54b9ee76
+      size: 17507
+    - path: baseline_index.faiss
+      hash: md5
+      md5: 67ced4b57a036e9b2d36f5c8e4d89daa
+      size: 1024045
+    - path: evaluation_results.csv
+      hash: md5
+      md5: 1102dec523ffbe382927bb1b4ee5092e
+      size: 526
+    - path: metrics.json
+      hash: md5
+      md5: 4d6b64d4628bbcdd8721cfc635153352
+      size: 331
+    - path: retrieval_comparison.png
+      hash: md5
+      md5: d1f2830a9c29801abf794a5368c3f8b3
+      size: 104678

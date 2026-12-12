@@ -1,1 +1,10 @@
 coco2017
+/DINO_crops
+/crops_metadata.csv
+/crop_embeddings.npy
+/crop_index.faiss
+/baseline_embeddings.npy
+/baseline_index.faiss
+/baseline_images.csv
+/evaluation_results.csv
+/retrieval_comparison.png
