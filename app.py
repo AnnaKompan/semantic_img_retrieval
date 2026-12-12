@@ -13,7 +13,7 @@ from transformers import CLIPModel, CLIPProcessor
 
 # 1. Configuration
 BASE_DIR = Path(__file__).resolve().parent
-DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
+DEVICE = "cpu"
 
 MODEL_NAME = "openai/clip-vit-base-patch32"
 
@@ -44,7 +44,7 @@ def load_models():
 @st.cache_data
 def load_metadata():
     baseline_df = pd.read_csv(BASE_DIR / "baseline_images.csv")
-    crop_df = pd.read_csv(BASE_DIR / "crop_metadata.csv")
+    crop_df = pd.read_csv(BASE_DIR / "crops_metadata.csv")
     return baseline_df, crop_df
 
 
@@ -106,10 +106,9 @@ def display_results(results):
 
     for i, (path, score) in enumerate(results):
         with columns[i % 5]:
-            image_path = Path(path)
-
-            if not image_path.is_absolute():
-                image_path = BASE_DIR / image_path
+            image_path = (
+                BASE_DIR / "coco2017" / "val2017" / Path(path).name
+            )
 
             if image_path.exists():
                 st.image(
