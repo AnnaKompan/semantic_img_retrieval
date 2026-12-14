@@ -4,8 +4,6 @@ transformers==4.51.3
 
 Pillow==13.0.0
 opencv-python==5.1.0.95
-Pillow==13.0.0
-opencv-python==5.1.0.95
 
 faiss-cpu==1.16.0
 matplotlib==3.11.2
