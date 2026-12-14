@@ -82,7 +82,7 @@ crops показали гірші результати через можливу
 
 ### INT8 Quantization
 
-Static Post-Training Quantization (PTQ) до image encoder (CLIP) до image encoder моделі CLIP
+Static Post-Training Quantization (PTQ) до image encoder (CLIP)
 
 Квантизація виконується після навчання моделі та не потребує повторного тренування
 
