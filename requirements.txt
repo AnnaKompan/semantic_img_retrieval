@@ -1,4 +1,5 @@
-torch==2.6.0+cpu
+torch
+torchvision
 transformers==4.51.3
 Pillow
 faiss-cpu
