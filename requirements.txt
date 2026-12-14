@@ -1,0 +1,7 @@
+torch==2.6.0+cpu
+transformers==4.51.3
+Pillow
+faiss-cpu
+numpy
+pandas
+streamlit
