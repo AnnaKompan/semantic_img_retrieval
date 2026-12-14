@@ -167,7 +167,7 @@ Static Post-Training Quantization (PTQ) до image encoder (CLIP)
 
 1. Встановлення залежностей
 
-`pip install -r requirements.txt`
+`pip install -r requirements-experiment.txt`
 
 
 2. Запуск DVC Pipeline
