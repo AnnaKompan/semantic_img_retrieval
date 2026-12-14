@@ -176,19 +176,19 @@ Static Post-Training Quantization (PTQ) до image encoder (CLIP)
 
 `dvc pull`
 
-Відтворення pipeline:
+Відтворення pipeline* :
 
 `dvc repro`
 
-Перегляд структури pipeline:
+Перегляд структури pipeline* :
 
 `dvc dag`
 
-Перегляд метрик:
+Перегляд метрик* :
 
 `dvc metrics show`
 
-3. Запуск вебінтерфейсу
+3. Запуск вебінтерфейсу:
 
 Після завантаження необхідних артефактів через DVC або виконання основного pipeline:
 
