@@ -194,6 +194,4 @@ Static Post-Training Quantization (PTQ) до image encoder (CLIP)
 
 `streamlit run app.py`
 
-Вебінтерфейс за замовчуванням доступний за адресою:
-
-*http://localhost:8501*
+Вебінтерфейс за замовчуванням доступний за localhost:8501
