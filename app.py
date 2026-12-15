@@ -1,11 +1,19 @@
 
-from pathlib import Path
+import os
 
-import faiss
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
+os.environ["VECLIB_MAXIMUM_THREADS"] = "1"
+
+from pathlib import Path
 import numpy as np
 import pandas as pd
 import streamlit as st
 import torch
+import faiss
+
+torch.set_num_threads(1)
+faiss.omp_set_num_threads(1)
 
 from PIL import Image
 from transformers import CLIPModel, CLIPProcessor
@@ -81,7 +89,7 @@ def search_images(index, embedding, image_paths, k=5):
         if idx < 0:
             continue
 
-        path = str(image_paths[idx])
+        path = str(image_paths[idx]).replace("\\", "/")
 
         if path in seen:
             continue
@@ -107,7 +115,8 @@ def display_results(results):
     for i, (path, score) in enumerate(results):
         with columns[i % 5]:
             image_path = (
-                BASE_DIR / "coco2017" / "val2017" / Path(path).name
+                BASE_DIR / "coco2017" / "val2017"
+                / Path(path.replace("\\", "/")).name
             )
 
             if image_path.exists():
