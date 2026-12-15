@@ -3,6 +3,7 @@
 # Пошук Зображень за Текстом
 
 Система знаходить зображення які найбільше відповідають опису порівнюючи embeddings тексту на зображення.
+
 ### Workflow
 
 - реалізація пошуку зображень за текстовим запитом
@@ -54,7 +55,7 @@
 
 Використовуєм labels: dog, cat, car, person, bicycle для оцінки
 
-Метрики: 
+Метрики:
 
 **Precision@K** - частка релевантних зображень серед перших K результатів.
 
@@ -62,21 +63,13 @@
 
 ### Results
 
-**CLIP**
-    - Precision@5 = 92%
-    - Precision@10 = 80%
-    - Recall@5 = 19.52%
-    - Recall@10 = 32.84%
+**CLIP** - Precision@5 = 92% - Precision@10 = 80% - Recall@5 = 19.52% - Recall@10 = 32.84%
 
-**Grounding DINO + CLIP**
-    - Precision@5 = 64%
-    - Precision@10 = 48%
-    - Recall@5 = 12.24%
-    - Recall@10 = 16.82%
+**Grounding DINO + CLIP** - Precision@5 = 64% - Precision@10 = 48% - Recall@5 = 12.24% - Recall@10 = 16.82%
 
 ![Retrieval Comparison](retrieval_comparison.png)
 
-**Пояснення результатів**: 
+**Пояснення результатів**:
 
 crops показали гірші результати через можливу втрату релевантної інформації (контексту), яка б була корисна для виявлення об'єкта за текстом
 
@@ -96,7 +89,7 @@ Static Post-Training Quantization (PTQ) до image encoder (CLIP)
 6. Генерація embeddings та оцінювання якості пошуку на 500 зображеннях
 7. Вимірювання inference speed за допомогою ONNX Runtime
 
-*Text encoder залишався у форматі FP32*
+_Text encoder залишався у форматі FP32_
 
 ### Quantization results
 
@@ -111,7 +104,7 @@ Static Post-Training Quantization (PTQ) до image encoder (CLIP)
 
 ### Відтворюваність експериментів — DVC(Data Version Control)
 
- використовується для версіонування даних, керування ML pipeline та відстеження результатів експериментів.
+використовується для версіонування даних, керування ML pipeline та відстеження результатів експериментів.
 
 **Основний DVC pipeline включає**:
 
@@ -121,13 +114,14 @@ Static Post-Training Quantization (PTQ) до image encoder (CLIP)
 
 **evaluate** — генерація baseline embeddings, створення FAISS index та оцінювання якості пошуку
 
- використовується для версіонування даних, керування ML pipeline та відстеження результатів експериментів.
+використовується для версіонування даних, керування ML pipeline та відстеження результатів експериментів.
 
 **Основний DVC pipeline включає**:
 
-1) detect — виявлення об'єктів та генерація crops.
-2) embed_crops — генерація embeddings для crops та створення FAISS index.
-3) evaluate — генерація baseline embeddings, створення FAISS index та оцінювання якості пошуку.
+1. download_dataset — завантаження COCO 2017.
+2. detect — виявлення об'єктів та генерація crops.
+3. embed_crops — генерація embeddings для crops та створення FAISS index.
+4. evaluate — генерація baseline embeddings, створення FAISS index та оцінювання якості пошуку.
 
 **params.yaml** - параметри експериментів
 **dvc.yaml** - структура pipeline
@@ -165,26 +159,27 @@ Static Post-Training Quantization (PTQ) до image encoder (CLIP)
 
 ### Запуск проекту
 
+1. Клонування репозиторію
+
+`git clone https://github.com/annakompan/semantic_img_retrieval.git`
+
 1. Встановлення залежностей
 
 `pip install -r requirements-experiment.txt`
 
-
 2. Запуск DVC Pipeline
 
-Завантаження даних та артефактів із налаштованого DVC remote:
-
-`dvc pull`
-
-Відтворення pipeline* :
+Відтворення pipeline\* :
 
 `dvc repro`
 
-Перегляд структури pipeline* :
+_Pipeline автоматично завантажує COCO 2017, генерує crops, embeddings, FAISS indexes та результати оцінювання_
+
+Перегляд структури pipeline\* :
 
 `dvc dag`
 
-Перегляд метрик* :
+Перегляд метрик\* :
 
 `dvc metrics show`
 

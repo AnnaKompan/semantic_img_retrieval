@@ -1,5 +1,11 @@
-
 stages:
+  download_dataset:
+    cmd: python src/download_dataset.py
+    deps:
+      - src/download_dataset.py
+    outs:
+      - coco2017
+
   detect:
     cmd: python src/detect.py
     deps:
@@ -7,8 +13,8 @@ stages:
       - coco2017/val2017
     params:
       - dataset.seed
-      - detect.labels
-      - detect.threshold
+      - dataset.n_images
+      - detect
     outs:
       - DINO_crops
       - crops_metadata.csv
@@ -20,7 +26,7 @@ stages:
       - DINO_crops
       - crops_metadata.csv
     params:
-      - clip.batch_size
+      - clip
     outs:
       - crop_embeddings.npy
       - crop_index.faiss
@@ -34,8 +40,9 @@ stages:
       - crops_metadata.csv
       - crop_index.faiss
     params:
-      - dataset.seed
-      - clip.batch_size
+      - dataset
+      - clip
+      - evaluation
     outs:
       - baseline_embeddings.npy
       - baseline_index.faiss

@@ -124,3 +124,16 @@ stages:
       hash: md5
       md5: d1f2830a9c29801abf794a5368c3f8b3
       size: 104678
+  download_dataset:
+    cmd: python src/download_dataset.py
+    deps:
+    - path: src/download_dataset.py
+      hash: md5
+      md5: 889abde26804e9e48adef21d38c97000
+      size: 687
+    outs:
+    - path: coco2017
+      hash: md5
+      md5: 37b5620778181001be671231bdcd09b2.dir
+      size: 1649121454
+      nfiles: 5006
