@@ -125,7 +125,10 @@ _Text encoder залишався у форматі FP32_
 
 **params.yaml** - параметри експериментів
 **dvc.yaml** - структура pipeline
+**dvc.lock** — зафіксовані версії залежностей
 **metrics.json** - результати оцінювання
+
+_INT8 Quantization реалізована окремо в notebooks/quantization.ipynb та не входить до основного DVC pipeline_
 
 ### Демонстрація — Streamlit вебінтерфейс
 
@@ -183,7 +186,13 @@ _Pipeline автоматично завантажує COCO 2017, генерує 
 
 `dvc metrics show`
 
-3. Запуск вебінтерфейсу:
+3. Відтворення INT8 Quantization (опціонально)
+
+`jupyter notebook notebooks/quantization.ipynb`
+
+_Квантизація виконується окремо. ONNX-моделі генеруються під час виконання notebook та не потрібні для запуску вебінтерфейсу_
+
+4. Запуск вебінтерфейсу:
 
 Після завантаження необхідних артефактів через DVC або виконання основного pipeline:
 
